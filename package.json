@@ -1,56 +1,53 @@
 {
   "name": "colmeia",
+  "version": "1.0.0",
   "private": true,
-  "version": "0.8.0",
-  "packageManager": "npm@10.9.2",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
-  "scripts": {
-    "dev:api": "npm run dev -w @colmeia/api",
-    "dev:web": "npm run dev -w @colmeia/web",
-    "build": "npm run build --workspaces --if-present",
-    "lint": "eslint apps packages",
-    "test": "npm run test:legacy && npm run test:unit",
-    "db:generate": "npm run prisma:generate -w @colmeia/database",
-    "db:migrate": "npm run prisma:migrate -w @colmeia/database",
-    "typecheck": "npm run typecheck --workspaces --if-present",
-    "dev": "npm run dev:web",
-    "db:deploy": "npm run prisma:deploy -w @colmeia/database",
-    "verify": "npm run test && npm run typecheck && npm run build",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "db:validate": "prisma validate --schema=packages/database/prisma/schema.prisma",
-    "db:format": "prisma format --schema=packages/database/prisma/schema.prisma",
-    "check": "npm run db:validate && npm run format:check && npm run lint && npm run typecheck && npm test && npm run build",
-    "test:integration": "node scripts/test-integration.mjs",
-    "test:e2e": "node scripts/test-e2e.mjs",
-    "db:seed": "node --env-file=.env packages/database/prisma/seed.mjs",
-    "test:legacy": "node --test tests/*.test.mjs",
-    "test:unit": "npm run build -w @colmeia/api && vitest run",
-    "dev:worker": "npm run start -w @colmeia/worker",
-    "test:runtime": "node scripts/test-runtime-integration.mjs",
-    "test:e2e:runtime": "node scripts/test-runtime-e2e.mjs",
-    "test:openclaw": "node scripts/test-openclaw.mjs",
-    "test:live": "node scripts/test-live.mjs",
-    "test:queue": "npm run build -w @colmeia/worker && node scripts/test-queue.mjs"
-  },
+  "description": "A sua empresa tocada por uma equipe de abelhinhas de IA: presença, redes, vendas, estratégia e operação. Aberto, grátis, roda no seu PC, VPS ou Vercel. Baseado na Central (MIT) de Matheus Mongarde.",
+  "license": "MIT",
+  "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "db": "node scripts/db.mjs",
+    "dev": "node scripts/db.mjs --se-preciso && next dev",
+    "build": "node scripts/db.mjs && next build",
+    "start": "next start",
+    "tudo": "node scripts/tudo.mjs",
+    "senha": "node scripts/senha.mjs",
+    "typecheck": "tsc --noEmit",
+    "postinstall": "node scripts/db.mjs --gerar || true"
+  },
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "^7.10.1",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "better-sqlite3": "^12.11.1",
+    "lucide-react": "^1.79.0",
+    "motion": "^13.1.1",
+    "next": "^16.5.0",
+    "pg": "^8.23.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "server-only": "^0.0.1",
+    "sharp": "^0.35.4",
+    "sonner": "^2.0.7",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
-    "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.64.1",
-    "eslint": "^10.14.0",
-    "prettier": "^3.4.2",
-    "supertest": "^7.3.1",
-    "typescript-eslint": "^8.72.1",
-    "vite": "^8.3.5",
-    "vitest": "^5.0.5"
+    "@types/node": "^26.6.7",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.1",
+    "@types/react-dom": "^19.3.0",
+    "prisma": "^7.10.1",
+    "tsx": "^4.23.1",
+    "typescript": "^5.9.3"
   },
   "overrides": {
-    "minimatch": "^11.0.1"
+    "cross-spawn": "^7.1.2",
+    "effect": "^3.22.6"
   }
 }

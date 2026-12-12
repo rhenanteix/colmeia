@@ -1,0 +1,246 @@
+/* Base mínima. O visual da Central mora em src/app/central/*.css (prefixo cx-). */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; min-height: 100%; }
+body {
+  font-family: var(--font-source-sans), "Source Sans 3", system-ui, sans-serif;
+  background: #f6f4ef;
+  color: #17171a;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+@media (prefers-color-scheme: dark) {
+  body { background: #0e0f12; color: #f2f2f3; }
+}
+img, svg, video { max-width: 100%; }
+button, input, select, textarea { font: inherit; }
+
+/* Cor de cada chefe (tema claro). O escuro está em app/central/central.css. */
+[data-chefe="rastro"] { --chefe: #0b6b63; }
+[data-chefe="pauta"] { --chefe: #9b2c6b; }
+[data-chefe="trato"] { --chefe: #9a4a06; }
+[data-chefe="conselho"] { --chefe: #3a3f9a; }
+[data-chefe="rotina"] { --chefe: #1d6b34; }
+[data-chefe="norte"] { --chefe: #1a1a1a; }
+[data-chefe="revisor"] { --chefe: #8c2f39; }
+
+/* Mascote (open-bot-avatar): o SVG estático vem do servidor; o vivo monta por cima. */
+.cx-mascote { position: relative; display: inline-grid; place-items: center; flex-shrink: 0; line-height: 0; }
+.cx-mascote > * { grid-area: 1 / 1; width: 100%; height: 100%; }
+.cx-mascote svg { display: block; width: 100%; height: 100%; }
+
+.cx-logo-central { display: inline-flex; align-items: center; gap: 9px; color: inherit; }
+.cx-logo-central-nome {
+  font-family: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+/* ---------- Hachura premium (a do Garimpo, refinada).
+   Listras finas a 135°, mais fortes no canto superior direito e sumindo.
+   - todo cartão tem; nos departamentos a listra pega a cor do chefe;
+   - no hover a hachura acende um pouco;
+   - a área principal e a sidebar têm uma faixa hachurada no topo com brilho. */
+:root { --hachura: rgba(15, 20, 25, 0.075); --hachura-forte: rgba(15, 20, 25, 0.12); }
+@media (prefers-color-scheme: dark) { :root { --hachura: rgba(255, 255, 255, 0.065); --hachura-forte: rgba(255, 255, 255, 0.11); } }
+.central[data-tema="claro"] { --hachura: rgba(15, 20, 25, 0.075); --hachura-forte: rgba(15, 20, 25, 0.12); }
+.central[data-tema="escuro"] { --hachura: rgba(255, 255, 255, 0.065); --hachura-forte: rgba(255, 255, 255, 0.11); }
+
+.cx-painel, .cx-chefe-card, .cx-card, .cx-cardapio-card, .cx-carta, .ac-membro, .ac-miolo, .cx-pedagio-lista li, .cx-lista-at > li {
+  position: relative;
+  isolation: isolate;
+}
+.cx-painel::before, .cx-chefe-card::before, .cx-card::before, .cx-cardapio-card::before, .cx-carta::before, .ac-membro::before, .ac-miolo::before,
+.cx-pedagio-lista li::before, .cx-lista-at > li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(135deg, var(--listra, var(--hachura)) 0 1px, transparent 1px 7px);
+  -webkit-mask-image: radial-gradient(130% 95% at 100% 0%, #000 0%, rgba(0, 0, 0, 0.35) 45%, transparent 75%);
+  mask-image: radial-gradient(130% 95% at 100% 0%, #000 0%, rgba(0, 0, 0, 0.35) 45%, transparent 75%);
+  transition: opacity 200ms ease-out;
+  opacity: 0.9;
+}
+/* A listra na cor do chefe, quando o cartão é de um chefe. */
+[data-chefe] .cx-painel, .cx-painel[data-chefe], .cx-chefe-card[data-chefe], [data-chefe].cx-card {
+  --listra: color-mix(in srgb, var(--chefe, currentColor) 16%, transparent);
+}
+@media (hover: hover) {
+  .cx-chefe-card:hover::before, .cx-card:hover::before, .cx-cardapio-card:hover::before, .cx-lista-at > li:hover::before, a.cx-painel:hover::before { opacity: 1; --hachura: var(--hachura-forte); }
+}
+/* Borda fina, como a caixa do Garimpo. */
+.cx-painel, .cx-chefe-card, .cx-card { box-shadow: var(--cx-sombra), inset 0 0 0 1px color-mix(in srgb, currentColor 6%, transparent); }
+
+/* Faixa do topo: brilho + hachura que some para baixo (área principal e sidebar). */
+.cx-principal::before, .cx-lateral::before, .cx-ob::before, .ac-lado::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 340px;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(60% 100% at 85% 0%, color-mix(in srgb, #b45309 10%, transparent), transparent 70%),
+    repeating-linear-gradient(135deg, var(--hachura) 0 1px, transparent 1px 7px);
+  -webkit-mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, 0.25) 70%, transparent);
+  mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, 0.25) 70%, transparent);
+}
+.cx-lateral::before { height: 260px; }
+.ac-lado { position: relative; isolation: isolate; }
+.ac-lado::before { height: 100%; z-index: -1; }
+.cx-lateral { position: sticky; isolation: isolate; box-shadow: inset -1px 0 0 color-mix(in srgb, currentColor 8%, transparent); }
+.cx-lateral > * { position: relative; z-index: 1; }
+
+/* Item ativo da sidebar: cartão com borda e hachura curta. */
+.cx-nav-item[aria-current="page"] { position: relative; isolation: isolate; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), inset 0 0 0 1px color-mix(in srgb, currentColor 10%, transparent); }
+.cx-nav-item[aria-current="page"]::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background-image: repeating-linear-gradient(135deg, var(--hachura) 0 1px, transparent 1px 6px);
+  -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000); mask-image: linear-gradient(90deg, transparent 30%, #000);
+}
+
+/* Cabeçalho novo: sem traço, sem nome em azul e sem ponto. A seção vira um selo. */
+.cx-traco, .cx-ponto { display: none !important; }
+.cx-titulo-destaque { color: inherit !important; }
+.cx-sobrelinha {
+  display: inline-flex !important; align-items: center; gap: 6px; width: fit-content;
+  padding: 5px 12px; border-radius: 999px; letter-spacing: 0.08em !important;
+  background-color: color-mix(in srgb, currentColor 8%, transparent);
+  background-image: repeating-linear-gradient(135deg, var(--hachura) 0 1px, transparent 1px 6px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 14%, transparent);
+}
+.cx-titulo { font-weight: 700 !important; letter-spacing: -0.045em !important; }
+
+/* Login: o lado do formulário inteiro com hachura que desce do topo; cards da equipe alternando. */
+.ac-miolo { position: relative; padding: 36px 28px !important; border-radius: 24px; background: color-mix(in srgb, var(--ac-superficie) 72%, transparent); border: 1px solid var(--ac-linha); box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 24px 60px -30px rgba(15,20,25,0.35); backdrop-filter: blur(6px); flex: 0 1 auto !important; margin-block: auto !important; }
+
+/* Cartão do Norte (azul): hachura branca saindo do canto, por baixo do conteúdo. */
+.cx-norte { --listra-norte: rgba(255, 255, 255, 0.1); }
+.cx-norte::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background-image: repeating-linear-gradient(135deg, var(--listra-norte) 0 1px, transparent 1px 8px);
+  -webkit-mask-image: radial-gradient(90% 90% at 100% 0%, #000, rgba(0, 0, 0, 0.3) 50%, transparent 80%);
+  mask-image: radial-gradient(90% 90% at 100% 0%, #000, rgba(0, 0, 0, 0.3) 50%, transparent 80%);
+}
+
+/* ---------- Sidebar premium (no padrão do Garimpo, um passo além). */
+.cx-lateral {
+  background:
+    radial-gradient(120% 40% at 0% 0%, color-mix(in srgb, #b45309 9%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--cx-card), var(--cx-lateral) 55%) !important;
+}
+.cx-logo { flex-direction: column; align-items: flex-start !important; gap: 2px; text-decoration: none; color: var(--cx-tinta); }
+.cx-logo-sub { white-space: nowrap; padding-left: 39px; font-size: 11px; font-weight: 600; color: var(--cx-tinta-3); letter-spacing: 0.01em; }
+
+/* Cartão da empresa com o status da equipe. */
+.cx-negocio {
+  margin: 0 4px; padding: 12px 14px !important; border-radius: 14px; text-decoration: none;
+  background: color-mix(in srgb, var(--cx-card) 82%, transparent);
+  box-shadow: var(--cx-sombra), inset 0 0 0 1px color-mix(in srgb, currentColor 7%, transparent);
+  position: relative; isolation: isolate; transition: box-shadow 160ms ease-out, transform 160ms ease-out;
+}
+.cx-negocio::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background-image: repeating-linear-gradient(135deg, var(--hachura) 0 1px, transparent 1px 6px);
+  -webkit-mask-image: radial-gradient(120% 100% at 100% 0%, #000, transparent 75%); mask-image: radial-gradient(120% 100% at 100% 0%, #000, transparent 75%);
+}
+@media (hover: hover) { .cx-negocio:hover { transform: translateY(-1px); box-shadow: var(--cx-sombra-alta); } }
+.cx-negocio-status { display: flex; align-items: center; gap: 7px; margin-top: 10px; padding-top: 10px; border-top: 1px solid color-mix(in srgb, currentColor 8%, transparent); font-size: 12px; font-weight: 600; color: var(--cx-tinta-2); }
+.cx-negocio-equipe { display: inline-flex; margin-right: 2px; }
+.cx-negocio-membro { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 6px; margin-left: -3px; color: var(--chefe); background: color-mix(in srgb, var(--chefe) 14%, var(--cx-card)); box-shadow: 0 0 0 1.5px var(--cx-card); }
+.cx-negocio-membro:first-child { margin-left: 0; }
+.cx-negocio-ponto { width: 7px; height: 7px; border-radius: 50%; background: #22a55a; box-shadow: 0 0 0 3px color-mix(in srgb, #22a55a 22%, transparent); }
+.cx-negocio[data-ia="desligada"] .cx-negocio-ponto { background: #e3ad35; box-shadow: 0 0 0 3px color-mix(in srgb, #e3ad35 25%, transparent); }
+
+/* Rótulo do grupo com a linha que some. */
+.cx-nav-rotulo { display: flex !important; align-items: center; gap: 8px; font-size: 10.5px !important; letter-spacing: 0.1em !important; }
+.cx-nav-rotulo::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, color-mix(in srgb, currentColor 22%, transparent), transparent); }
+
+/* Item: ícone num quadradinho; ativo vira cartão com barra de cor. */
+.cx-nav-item { min-height: 42px !important; gap: 11px !important; padding: 0 10px 0 8px !important; position: relative; }
+.cx-nav-icone, .cx-nav-chefe {
+  display: grid !important; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 9px;
+  color: var(--cx-tinta-3); transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+.cx-nav-chefe { color: var(--chefe); background: color-mix(in srgb, var(--chefe) 10%, transparent); }
+@media (hover: hover) { .cx-nav-item:hover .cx-nav-icone { color: var(--cx-tinta); } .cx-nav-item:hover .cx-nav-icone, .cx-nav-item:hover .cx-nav-chefe { transform: scale(1.06); } }
+.cx-nav-item[aria-current="page"] .cx-nav-icone { background: var(--cx-tinta); color: var(--cx-card); }
+.cx-nav-item[aria-current="page"] .cx-nav-chefe { background: var(--chefe); color: #fff; }
+.central[data-tema="escuro"] .cx-nav-item[aria-current="page"] .cx-nav-chefe { color: #111; }
+.cx-nav-item[aria-current="page"]::before {
+  content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0;
+  background: var(--chefe, var(--cx-azul, #b45309));
+}
+.cx-nav-item:not([data-chefe])[aria-current="page"]::before { background: var(--cx-azul, #b45309); }
+
+/* Rodapé: o cartão da pessoa. */
+.cx-conta-botao {
+  border-radius: 14px !important; background: color-mix(in srgb, var(--cx-card) 82%, transparent) !important;
+  box-shadow: var(--cx-sombra), inset 0 0 0 1px color-mix(in srgb, currentColor 7%, transparent) !important;
+}
+
+/* Pedágio pendente: a cancela pula de tempos em tempos (igual ao Garimpo). */
+.cx-cancela { margin-left: auto; position: relative; display: grid; place-items: center; width: 28px; height: 24px; border-radius: 999px; background: color-mix(in srgb, #e3ad35 15%, transparent); animation: cx-pulso 2.8s ease-out infinite; }
+.cx-cancela-pula { width: 18px; height: 15px; overflow: visible; transform-origin: 50% 100%; animation: cx-cancela-pula 2.8s cubic-bezier(0.3, 0, 0.3, 1) infinite; }
+.cx-cancela-braco { transform-origin: 6px 10px; transform-box: view-box; animation: cx-cancela-braco 2.8s cubic-bezier(0.3, 0, 0.3, 1) infinite; }
+@keyframes cx-cancela-pula {
+  0%, 62%, 100% { transform: translateY(0) scale(1, 1); }
+  66% { transform: translateY(0) scale(1.08, 0.9); }
+  74% { transform: translateY(-5px) scale(0.95, 1.06); }
+  82% { transform: translateY(0) scale(1.04, 0.96); }
+  88% { transform: translateY(-1.5px) scale(1, 1); }
+}
+@keyframes cx-cancela-braco { 0%, 64%, 100% { transform: rotate(0deg); } 72%, 84% { transform: rotate(-38deg); } }
+@keyframes cx-pulso { 0%, 60% { box-shadow: 0 0 0 0 rgba(227, 173, 53, 0.55); } 90%, 100% { box-shadow: 0 0 0 7px rgba(227, 173, 53, 0); } }
+@media (prefers-reduced-motion: reduce) { .cx-cancela, .cx-cancela-pula, .cx-cancela-braco { animation: none; } }
+
+/* ---------- Sidebar recolhível (⌘B), como no Garimpo. Só no computador. */
+.cx { transition: grid-template-columns 260ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.cx-lateral { overflow-x: visible; z-index: 30; }
+.cx-puxador {
+  position: fixed; top: 50vh; left: calc(252px - 13px); z-index: 40;
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--cx-tinta) 16%, transparent); background: var(--cx-card); color: var(--cx-tinta-2);
+  box-shadow: var(--cx-sombra-alta); transition: transform 200ms ease, background-color 200ms ease, color 200ms ease, left 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cx-puxador svg { transition: transform 300ms ease; }
+@media (hover: hover) { .cx-puxador:hover { transform: scale(1.1); background: var(--cx-tinta); color: var(--cx-card); } }
+
+@media (min-width: 900px) {
+  html[data-menu="recolhido"] .cx { grid-template-columns: 76px minmax(0, 1fr); }
+  .cx-lateral[data-recolhida] { padding-inline: 10px; overflow: visible; }
+  .cx-lateral[data-recolhida] .cx-puxador { left: calc(76px - 13px); }
+  .cx-lateral[data-recolhida] .cx-puxador svg { transform: rotate(180deg); }
+  /* Some o texto; ficam os ícones centralizados. */
+  .cx-lateral[data-recolhida] .cx-logo-central-nome,
+  .cx-lateral[data-recolhida] .cx-logo-sub,
+  .cx-lateral[data-recolhida] .cx-negocio,
+  .cx-lateral[data-recolhida] .cx-nav-item > span:not(.cx-nav-icone):not(.cx-nav-chefe):not(.cx-cancela):not(.cx-contador),
+  .cx-lateral[data-recolhida] .cx-pilula-exemplo,
+  .cx-lateral[data-recolhida] .cx-tema-botao,
+  .cx-lateral[data-recolhida] .cx-conta-botao > :not(.cx-avatar) { display: none !important; }
+  .cx-lateral[data-recolhida] .cx-lateral-topo { justify-content: center; }
+  .cx-lateral[data-recolhida] .cx-logo { padding: 0; align-items: center !important; }
+  .cx-lateral[data-recolhida] .cx-nav-rotulo { font-size: 0 !important; padding: 0 !important; justify-content: center; margin: 2px 0 6px; }
+  .cx-lateral[data-recolhida] .cx-nav-rotulo::after { flex: 0 0 24px; }
+  .cx-lateral[data-recolhida] .cx-nav-item { justify-content: center; padding: 0 !important; }
+  .cx-lateral[data-recolhida] .cx-nav-item[aria-current="page"]::before { left: -10px; }
+  /* Contador vira bolinha no canto do ícone; a cancela vira um ponto pulsando. */
+  .cx-lateral[data-recolhida] .cx-contador { position: absolute; top: 3px; right: 6px; min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; }
+  .cx-lateral[data-recolhida] .cx-cancela { position: absolute; top: 4px; right: 6px; width: 9px; height: 9px; margin: 0; background: #e3ad35; }
+  .cx-lateral[data-recolhida] .cx-cancela svg { display: none; }
+  .cx-lateral[data-recolhida] .cx-conta-botao { justify-content: center; padding: 6px !important; }
+  /* Nome do item ao passar o mouse. */
+  .cx-lateral[data-recolhida] .cx-nav-item::after {
+    content: attr(data-rotulo); position: absolute; left: calc(100% + 14px); top: 50%; transform: translateY(-50%);
+    white-space: nowrap; padding: 6px 10px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    background: var(--cx-tinta); color: var(--cx-card); box-shadow: var(--cx-sombra-alta);
+    opacity: 0; pointer-events: none; transition: opacity 120ms ease; z-index: 50; background-image: none; -webkit-mask-image: none; mask-image: none; inset: auto; inset-inline-start: calc(100% + 14px); top: 50%;
+  }
+  .cx-lateral[data-recolhida] .cx-nav-item:hover::after { opacity: 1; }
+}
+@media (max-width: 899px) { .cx-puxador { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cx, .cx-puxador, .cx-puxador svg { transition: none; } }
