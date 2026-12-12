@@ -1,0 +1,17 @@
+{
+  "versao": "1.0.0",
+  "novidades": [
+    {
+      "versao": "1.0.0",
+      "data": "12/12/2026",
+      "itens": [
+        "Primeira versão da Colmeia sobre a base da Central (MIT): 7 abelhinhas e 38 skills em português.",
+        "Decisões: tudo o que as abelhinhas fazem passa por você antes de sair.",
+        "Buffer: peça aprovada com data sai sozinha.",
+        "Contas das redes com cada post aberto e as métricas dele.",
+        "API e MCP para o seu agente mandar dados das redes e os números do mês."
+      ]
+    }
+  ],
+  "skills": []
+}
